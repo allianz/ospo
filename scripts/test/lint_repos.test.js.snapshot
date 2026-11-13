@@ -265,7 +265,8 @@ exports[`run > --json writes every check of the active repos and lists skipped r
         "url": "https://github.com/allianz/ospo/blob/abc123/scripts/spec/lint_repos_spec.md#checks",
         "short": "A file DEVELOPMENT* or DEVELOPER* exists in ..",
         "fix": "Add a DEVELOPMENT* or DEVELOPER* file in .."
-      }
+      },
+      "json_only": true
     },
     "lint/no-code-of-conduct": {
       "name": "Organisation Code of Conduct",

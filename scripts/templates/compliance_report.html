@@ -472,10 +472,11 @@ const FAILED_RANGES = [
   { key: '4+', label: '4 or more', lo: 4, hi: Infinity, color: 'var(--critical)', ink: '#fff' },
 ];
 /* Check ID, plus score and threshold for scored checks (Scorecard), e.g. "scorecard/ci-tests 2 (≥ 8)" */
-/* Tools whose issue lists a repository's failing checks: the tool has an issue title (inputs[]) and did not skip the repository.
+/* Tools whose issue lists a repository's failing checks: the tool has an issue title (inputs[]), did not skip the repository, and
+   at least one of the failing checks opens an issue (json_only checks never do, e.g. a SHOULD).
    compliance_report's own checks and tools without issues (issue_title null) get no link. */
 const ISSUE_TITLE = Object.fromEntries(DATA.inputs.filter(i => i.issue_title).map(i => [i.tool, i.issue_title]));
-const issueTools = (checks, repo) => [...new Set(checks.map(c => DATA.catalogue[c]?.tool))]
+const issueTools = (checks, repo) => [...new Set(checks.filter(c => !DATA.catalogue[c]?.json_only).map(c => DATA.catalogue[c]?.tool))]
   .filter(t => ISSUE_TITLE[t] && !DATA.skipped.some(x => x.tool === t && x.repo === repo));
 function checkWithScore(check, repo) {
   const thr = DATA.catalogue[check]?.threshold, sc = RESULT_KEY.get(repo + '|' + check)?.score;

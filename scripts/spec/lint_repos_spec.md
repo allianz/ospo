@@ -269,7 +269,7 @@ The file has these keys:
 | `run_url` | Link to the GitHub Actions run (`GITHUB_SERVER_URL`, `GITHUB_REPOSITORY`, `GITHUB_RUN_ID`), otherwise `null` |
 | `issue_title` | Title of the per-repository issue |
 | `results` | One row per repository and check: `repo`, `check`, `name`, `result` (`pass`, `fail` or `na`), `score` (always `null`), `reason` (always filled), `details` (list of lines) |
-| `catalogue` | One entry per check ID: `name` and `documentation` (`url` to the [Checks](#checks) section, pinned to `ospo_sha`; `short` rule; `fix`) |
+| `catalogue` | One entry per check ID: `name` and `documentation` (`url` to the [Checks](#checks) section, pinned to `ospo_sha`; `short` rule; `fix`; `json_only: true` for a `json_only` entry, whose failure opens no issue) |
 | `skipped` | Repositories without results: `repo` and `reason` |
 | `errors` | Always `[]`: errors abort the run, and then no file is written |
 

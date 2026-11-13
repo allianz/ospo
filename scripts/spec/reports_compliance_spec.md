@@ -58,7 +58,7 @@ Every checking tool (`lint_repos`, `license_scan`, `archive_repos`) writes its r
 | `tool`, `run_at`, `org`, `ospo_sha`, `config_file`, `config_sha256`, `run_url` | The run: script name, time (UTC, seconds), organisation, commit of this repository, path and SHA-256 of the configuration, workflow run URL (`null` locally) |
 | `issue_title` | Title of the tool's issue, copied from its configuration; `null` for a tool whose checks open no issue (`archive_repos`) |
 | `results` | One row per repository and check, see below |
-| `catalogue` | One entry per check the tool ran: `name`, `threshold` (only for scored checks) and `documentation` (`url`, `short`, optional `fix`) |
+| `catalogue` | One entry per check the tool ran: `name`, `threshold` (only for scored checks) and `documentation` (`url`, `short`, optional `fix`; optional `json_only: true` for a check whose failure opens no issue, so the report shows no issue link for it) |
 | `skipped` | Repositories without results (`repo`, `reason`), e.g. `archived` or `excluded_repos` |
 | `errors` | Repository × check pairs the tool could not evaluate (`repo`, `check`, `reason`) |
 
@@ -173,7 +173,7 @@ Results of archived and out-of-scope repositories are dropped, so they count now
 ### Merge
 
 - **Only mapped checks.** `catalogue`, `results` and `errors` keep the checks that a requirement of the configuration maps. Tools write more checks for their own issues (e.g. `lint/description`, `archive/recent-activity`, `license/denied-licenses`); these stay out of `data.json`.
-- **Catalogue:** each entry gets the defining `tool`, keeps `threshold` (scored checks) and `documentation` (`url`, `short`). `name` and `fix` are dropped. A check ID defined in two tool files stops the run.
+- **Catalogue:** each entry gets the defining `tool`, keeps `threshold` (scored checks), `json_only` and `documentation` (`url`, `short`). `name` and `fix` are dropped. A check ID defined in two tool files stops the run.
 - **Results:** concatenated in input order, each row with `repo`, `check` and `result`, plus `score` for scored checks (the catalogue entry has a `threshold`).
 - **Skipped** and **errors:** concatenated, each row with `tool` first. Errors without a check are kept.
 

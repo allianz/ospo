@@ -271,6 +271,7 @@ export function buildCatalogue(config, { sha = null, env = {} } = {}) {
       `A file ${patternText(fileSpec)} exists in ${paths}${size}.`,
       `Add a ${patternText(fileSpec)} file in ${paths}${size}.`,
     );
+    if (fileSpec.json_only === true) catalogue[requiredFileCheckId(fileSpec)].json_only = true;
   }
   for (const fileSpec of config.forbidden_files) {
     const paths = searchPathsOf(fileSpec).join(', ');
@@ -279,6 +280,7 @@ export function buildCatalogue(config, { sha = null, env = {} } = {}) {
       `No file ${patternText(fileSpec)} exists in ${paths}.`,
       `Delete the ${patternText(fileSpec)} file from ${paths}.`,
     );
+    if (fileSpec.json_only === true) catalogue[forbiddenFileCheckId(fileSpec)].json_only = true;
   }
   // The spec has no section per check: every check links to its Checks section.
   const checksUrl = specUrl(SPEC_FILE, 'Checks', { sha, env });

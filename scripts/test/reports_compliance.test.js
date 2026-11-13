@@ -351,6 +351,13 @@ describe('mergeToolFiles', () => {
     assert.deepEqual(merged.catalogue['lint/contributing'].tool, 'lint_repos');
   });
 
+  it('carries json_only of a check into the catalogue', () => {
+    const doc = toolDoc('lint_repos', { catalogue: { 'lint/a': { ...entry('A'), json_only: true }, 'lint/b': entry('B') }, results: [] });
+    const m = mergeToolFiles([doc], new Set(['lint/a', 'lint/b']), { active: [] });
+    assert.equal(m.catalogue['lint/a'].json_only, true);
+    assert.equal('json_only' in m.catalogue['lint/b'], false);
+  });
+
   it('keeps repo, check and result, score only for scored checks, and drops archived repositories', () => {
     assert.deepEqual(merged.results.slice(0, 3), [
       { repo: 'alpha', check: 'lint/contributing', result: 'pass' },

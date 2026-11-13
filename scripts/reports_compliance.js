@@ -156,6 +156,7 @@ export function mergeToolFiles(docs, mapped, scope) {
       catalogue[check] = {
         tool: doc.tool,
         ...(entry.threshold !== undefined ? { threshold: entry.threshold } : {}),
+        ...(entry.json_only === true ? { json_only: true } : {}),
         documentation: { url, short },
       };
     }

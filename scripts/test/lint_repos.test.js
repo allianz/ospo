@@ -859,6 +859,8 @@ describe('JSON output', () => {
       'lint/no-code-of-conduct', 'lint/no-security',
     ]);
     assert.equal(catalogue['lint/no-code-of-conduct'].name, 'Organisation Code of Conduct');
+    for (const id of ['lint/development', 'lint/no-security']) assert.equal(catalogue[id].json_only, true);
+    for (const id of ['lint/readme', 'lint/no-code-of-conduct']) assert.equal('json_only' in catalogue[id], false);
     assert.equal(catalogue['lint/no-code-of-conduct'].documentation.short, 'No file CODE_OF_CONDUCT* exists in ., .github, docs.');
     assert.equal(catalogue['lint/no-code-of-conduct'].documentation.fix, 'Delete the CODE_OF_CONDUCT* file from ., .github, docs.');
     assert.equal(
