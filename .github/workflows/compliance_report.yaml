@@ -1,0 +1,147 @@
+---
+# Monthly compliance report (scripts/spec/reports_compliance_spec.md, section "Make target").
+# Runs `make create_reports` (lint_repos and license_scan with --dry-run, so nothing is written to GitHub except the
+# report branch), commits reports/<YYYY-MM>/ to the branch compliance-report and opens a pull request.
+# The branch is created fresh from main on every run. The notes files must already be on main.
+# The OSPO reviews the pull request and merges.
+name: Compliance report
+on:
+  workflow_dispatch: null
+  schedule:
+    - cron: '0 3 1 * *'
+
+concurrency:
+  group: compliance-report
+  cancel-in-progress: false
+
+env:
+  BRANCH: compliance-report
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    # The write permissions are for the workflow's own GITHUB_TOKEN (push of the report branch, pull request). It is
+    # given only to the push and PR steps; the scan runs with the read-only App token below, which needs no write rights.
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # No stored credentials: the scan below runs with its own read-only App token and never sees GITHUB_TOKEN
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Always start from main: the current scripts, notes and the merged reports, which carry the history.
+      # A leftover branch (e.g. of an unmerged pull request) is replaced by the force push below.
+      - name: Create the report branch from main
+        run: git checkout -B "$BRANCH" origin/main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '26'
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: scripts
+
+      # Saved by lint_repos.yaml; only restored here
+      - name: Restore lint cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: lint_cache/
+          key: lint-cache-allianz
+
+      # Read-only token for the scan, org-wide because the scan covers all repositories. The dry runs write nothing.
+      - name: Create scan token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        id: scan-token
+        with:
+          client-id: ${{ secrets.ALLIANZ_APP_ID }}
+          private-key: ${{ secrets.ALLIANZ_APP_PRIVATE_KEY }}
+          owner: allianz
+          permission-contents: read
+          permission-issues: read
+
+      # GITHUB_SHA is set to the checked-out commit (the event SHA of a manual run may be another branch)
+      - name: Create reports
+        id: reports
+        env:
+          GITHUB_TOKEN: ${{ steps.scan-token.outputs.token }}
+        run: |
+          set -o pipefail
+          echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+          # Next to results/, not in it: make create_reports empties results/ first. Uploaded below, also on failure.
+          log=create_reports.log
+          GITHUB_SHA=$(git rev-parse HEAD) make create_reports 2>&1 | tee "$log"
+          # compliance_report's own warnings (missing or invalid tool files, tool errors) as annotations
+          sed -n 's/^Warning: /::warning::/p' "$log"
+          summary="$RUNNER_TEMP/summary.md"
+          {
+            echo '### Compliance report'
+            echo '```'
+            sed -n '/^Report: /,/^HTML written/p' "$log"
+            echo '```'
+          } > "$summary"
+          cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+
+      # The tool files are not committed; they are kept here, together with the reports and the log
+      - name: Upload reports and tool files
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compliance-report-${{ steps.reports.outputs.month }}
+          path: |
+            create_reports.log
+            results/
+            reports/${{ steps.reports.outputs.month }}/
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Commit and push
+        env:
+          MONTH: ${{ steps.reports.outputs.month }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add reports/
+          if git diff --cached --quiet; then
+            echo "Reports unchanged."
+          else
+            git commit -m "Compliance report $MONTH"
+          fi
+          git push --force-with-lease origin "$BRANCH"
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONTH: ${{ steps.reports.outputs.month }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$(git rev-list --count origin/main..HEAD)" = 0 ]; then
+            echo "The branch has no commits ahead of main: no pull request."
+            exit 0
+          fi
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            echo "Pull request already open: the push above replaced its branch with the new report."
+            exit 0
+          fi
+          body="$RUNNER_TEMP/pr_body.md"
+          {
+            echo "Monthly compliance report for $MONTH, created by [this workflow run]($RUN_URL)."
+            echo
+            # reports/README.md links the reports on main, so they only open after the merge; these link this branch
+            echo "- **View:** the reports of this branch, rendered through htmlpreview.github.io:"
+            for f in "reports/$MONTH"/*-report.html; do
+              echo "  - [$(basename "$f")](https://htmlpreview.github.io/?$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$BRANCH/$f)"
+            done
+            echo "  Or download the artifact \`compliance-report-$MONTH\` of the run and open the \`*-report.html\` files in a browser."
+            echo "- **Publish:** merge. The merged \`reports/$MONTH/\` is the published report and the base of next month's trend."
+            echo
+            cat "$RUNNER_TEMP/summary.md"
+          } > "$body"
+          gh pr create --base main --head "$BRANCH" --title "Compliance report $MONTH" --body-file "$body"
