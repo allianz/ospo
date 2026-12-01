@@ -552,6 +552,7 @@ describe('cloneOrUpdate', () => {
     const upstream = simpleGit(origin);
     await upstream.init();
     await upstream.addConfig('user.email', 'test@example.com').addConfig('user.name', 'Test');
+    await upstream.addConfig('commit.gpgsign', 'false'); // a global gpgsign=true must not break the test
     await writeFile(path.join(origin, 'README.md'), 'v1');
     await upstream.add('.').commit('v1');
 
