@@ -2,14 +2,13 @@
 # Monthly compliance report (scripts/spec/reports_compliance_spec.md, section "Make target").
 # Runs `make create_reports` (lint_repos and license_scan with --dry-run, so nothing is written to GitHub except the
 # report branch), commits reports/<YYYY-MM>/ to the branch compliance-report and opens a pull request.
-# The OSPO reviews it, edits the notes files on the branch (which reruns this workflow) and merges.
+# The branch is created fresh from main on every run. The notes files must already be on main.
+# The OSPO reviews the pull request and merges.
 name: Compliance report
 on:
   workflow_dispatch: null
   schedule:
     - cron: '0 3 1 * *'
-  pull_request:
-    paths: ['config/report/*_report_notes.md']
 
 permissions:
   contents: read
@@ -23,10 +22,6 @@ env:
 
 jobs:
   report:
-    # pull_request: only the report PR of this repository, never other PRs or forks
-    if: >-
-      github.event_name != 'pull_request' ||
-      (github.head_ref == 'compliance-report' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
@@ -52,56 +47,30 @@ jobs:
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
 
-      # Reuse the report branch (it keeps the notes edits of the open PR) and bring in main:
-      # the current scripts and the merged reports, which carry the history
-      - name: Switch to the report branch
-        run: |
-          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
-            git checkout -B "$BRANCH" "origin/$BRANCH"
-            if ! git merge --no-edit origin/main; then
-              echo "::error::Could not merge main into $BRANCH. Update the branch by hand, then rerun."
-              exit 1
-            fi
-          else
-            git checkout -b "$BRANCH" origin/main
-          fi
-
-      # On pull_request the path filter applies to the whole PR diff, so this workflow's own push
-      # (reports/ only) would trigger it again. Run only if the head commit changes something else.
-      - name: Check trigger
-        id: trigger
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = pull_request ] && ! git diff --name-only HEAD^ HEAD | grep -qv '^reports/'; then
-            echo "Head commit changes only reports/: nothing to do."
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          fi
+      # Always start from main: the current scripts, notes and the merged reports, which carry the history.
+      # A leftover branch (e.g. of an unmerged pull request) is replaced by the force push below.
+      - name: Create the report branch from main
+        run: git checkout -B "$BRANCH" origin/main
 
       - name: Setup Node.js
-        if: steps.trigger.outputs.run == 'true'
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
           node-version: '26'
 
       - name: Install dependencies
-        if: steps.trigger.outputs.run == 'true'
         run: npm ci
         working-directory: scripts
 
       # Saved by lint_repos.yaml; only restored here
       - name: Restore lint cache
-        if: steps.trigger.outputs.run == 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: lint_cache/
           key: lint-cache-allianz
 
-      # GITHUB_SHA is set to the checked-out commit: on pull_request the event SHA is the merge ref,
-      # and after the merge above HEAD is a new commit. Both are pushed below.
+      # GITHUB_SHA is set to the checked-out commit (the event SHA of a manual run may be another branch)
       - name: Create reports
         id: reports
-        if: steps.trigger.outputs.run == 'true'
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
@@ -123,7 +92,7 @@ jobs:
 
       # The tool files are not committed; they are kept here, together with the reports and the log
       - name: Upload reports and tool files
-        if: always() && steps.trigger.outputs.run == 'true'
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: compliance-report-${{ steps.reports.outputs.month }}
@@ -135,7 +104,6 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit and push
-        if: steps.trigger.outputs.run == 'true'
         env:
           MONTH: ${{ steps.reports.outputs.month }}
         run: |
@@ -145,10 +113,9 @@ jobs:
           else
             git commit -m "Compliance report $MONTH"
           fi
-          git push origin "$BRANCH"
+          git push --force-with-lease origin "$BRANCH"
 
       - name: Open pull request
-        if: steps.trigger.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           MONTH: ${{ steps.reports.outputs.month }}
@@ -159,7 +126,7 @@ jobs:
             exit 0
           fi
           if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
-            echo "Pull request already open: the push above added the new report to it."
+            echo "Pull request already open: the push above replaced its branch with the new report."
             exit 0
           fi
           body="$RUNNER_TEMP/pr_body.md"
@@ -172,7 +139,6 @@ jobs:
               echo "  - [$(basename "$f")](https://htmlpreview.github.io/?$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$BRANCH/$f)"
             done
             echo "  Or download the artifact \`compliance-report-$MONTH\` of the run and open the \`*-report.html\` files in a browser."
-            echo "- **Notes:** edit \`config/report/*_report_notes.md\` on this branch (Key messages, Needs attention). Each edit reruns the tools and updates the reports."
             echo "- **Publish:** merge. The merged \`reports/$MONTH/\` is the published report and the base of next month's trend."
             echo
             cat "$RUNNER_TEMP/summary.md"

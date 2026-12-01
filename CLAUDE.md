@@ -95,7 +95,7 @@ Six JavaScript (ESM) scripts, each driven by a YAML config file (except `reports
 - `lint_repos.yaml` — Scheduled bi-weekly (Tue/Thu)
 - `archive_repos.yaml` — Scheduled weekly (Sun midnight)
 - `license_scan.yaml` — Scheduled weekly (Mon midnight)
-- `compliance_report.yaml` — Monthly (1st, 03:00 UTC) and on edits of `config/report/*_report_notes.md` in the report PR: `make create_reports` (`lint_repos` and `license_scan` with `--dry-run`, so it never writes issues), commits `reports/<YYYY-MM>/` and `reports/README.md` to the branch `compliance-report` (merging `main` into it) and opens the PR (its body links the reports on the branch via htmlpreview); tool files and reports are uploaded as artifact
+- `compliance_report.yaml` — Monthly (1st, 03:00 UTC) and manual dispatch: `make create_reports` (`lint_repos` and `license_scan` with `--dry-run`, so it never writes issues), commits `reports/<YYYY-MM>/` and `reports/README.md` to the branch `compliance-report` (created fresh from `main` on every run, force-pushed; the notes file must already be on `main`) and opens the PR (its body links the reports on the branch via htmlpreview); tool files and reports are uploaded as artifact
 - `ci.yaml` — On pull requests that change `scripts/`, the `Makefile` or the workflow itself: `make test` (unit tests with the coverage thresholds)
 - All workflows support manual dispatch
 - Authentication via GitHub App tokens (`ALLIANZ_APP_ID`, `ALLIANZ_PRIVATE_KEY`)
