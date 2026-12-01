@@ -10,9 +10,6 @@ on:
   schedule:
     - cron: '0 3 1 * *'
 
-permissions:
-  contents: read
-
 concurrency:
   group: compliance-report
   cancel-in-progress: false
@@ -23,29 +20,18 @@ env:
 jobs:
   report:
     runs-on: ubuntu-latest
+    # The write permissions are for the workflow's own GITHUB_TOKEN (push of the report branch, pull request). It is
+    # given only to the push and PR steps; the scan runs with the read-only App token below, which needs no write rights.
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
-        id: app-token
-        with:
-          client-id: ${{ secrets.ALLIANZ_APP_ID }}
-          private-key: ${{ secrets.ALLIANZ_APP_PRIVATE_KEY }}
-          owner: allianz
-
-      # The App token is persisted for the push, so the push triggers the checks of the pull request
+      # No stored credentials: the scan below runs with its own read-only App token and never sees GITHUB_TOKEN
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           fetch-depth: 0
-          token: ${{ steps.app-token.outputs.token }}
-
-      - name: Configure git as the App
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-        run: |
-          user_id=$(gh api "/users/${APP_SLUG}[bot]" --jq .id)
-          git config user.name "${APP_SLUG}[bot]"
-          git config user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+          persist-credentials: false
 
       # Always start from main: the current scripts, notes and the merged reports, which carry the history.
       # A leftover branch (e.g. of an unmerged pull request) is replaced by the force push below.
@@ -68,11 +54,22 @@ jobs:
           path: lint_cache/
           key: lint-cache-allianz
 
+      # Read-only token for the scan, org-wide because the scan covers all repositories. The dry runs write nothing.
+      - name: Create scan token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        id: scan-token
+        with:
+          client-id: ${{ secrets.ALLIANZ_APP_ID }}
+          private-key: ${{ secrets.ALLIANZ_APP_PRIVATE_KEY }}
+          owner: allianz
+          permission-contents: read
+          permission-issues: read
+
       # GITHUB_SHA is set to the checked-out commit (the event SHA of a manual run may be another branch)
       - name: Create reports
         id: reports
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.scan-token.outputs.token }}
         run: |
           set -o pipefail
           echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
@@ -106,7 +103,11 @@ jobs:
       - name: Commit and push
         env:
           MONTH: ${{ steps.reports.outputs.month }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git add reports/
           if git diff --cached --quiet; then
             echo "Reports unchanged."
@@ -117,7 +118,7 @@ jobs:
 
       - name: Open pull request
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
           MONTH: ${{ steps.reports.outputs.month }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
