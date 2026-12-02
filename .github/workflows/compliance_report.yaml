@@ -55,6 +55,8 @@ jobs:
           key: lint-cache-allianz
 
       # Read-only token for the scan, org-wide because the scan covers all repositories. The dry runs write nothing.
+      # Only permissions the App installation has may be requested (else 422). It has no Contents permission, and the
+      # scan does not need it: metadata (always granted) lists the repos, the repos are public (clone, SBOM).
       - name: Create scan token
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
         id: scan-token
@@ -62,7 +64,6 @@ jobs:
           client-id: ${{ secrets.ALLIANZ_APP_ID }}
           private-key: ${{ secrets.ALLIANZ_APP_PRIVATE_KEY }}
           owner: allianz
-          permission-contents: read
           permission-issues: read
 
       # GITHUB_SHA is set to the checked-out commit (the event SHA of a manual run may be another branch)
