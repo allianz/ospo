@@ -817,7 +817,7 @@ describe('buildData', () => {
 // ── The report configurations in config/ ─────────────────────────────────────
 
 const REPORT_CONFIGS = [
-  { file: 'config/report/allianz_report.yaml', requirements: 14 },
+  { file: 'config/report/allianz_report.yaml', requirements: 15 },
 ];
 
 for (const { file, requirements: count } of REPORT_CONFIGS) describe(file, () => {
@@ -853,20 +853,29 @@ describe('config/report/allianz_report.yaml mapping', () => {
       'AZ.04': ['2.2', 'MUST', ['lint/contributing']],
       'AZ.05': ['2.2', 'SHOULD', ['lint/development']],
       'AZ.06': ['2.2', 'MUST', ['lint/no-code-of-conduct']],
-      'AZ.07': ['2.2', 'SHOULD', ['lint/no-security']],
-      'AZ.08': ['2.2', 'MUST', ['lint/no-maintainers']],
-      'AZ.09': ['2.3', 'MUST', ['lint/license', 'lint/license-type']],
-      'AZ.10': ['2.3', 'SHOULD', 'not implemented'],
-      'AZ.11': ['2.3', 'MUST', ['lint/notice']],
-      'AZ.12': ['2.3', 'MUST', ['lint/authors']],
-      'AZ.13': ['2.3', 'MUST', ['license/denied-licenses']],
-      'AZ.14': ['2.3', 'MUST', 'not implemented'],
+      'AZ.07': ['2.2', 'MUST', ['lint/no-maintainers']],
+      'AZ.08': ['2.3', 'SHOULD', ['lint/no-security']],
+      'AZ.09': ['2.3', 'MUST', ['lint/codeowners']],
+      'AZ.10': ['2.4', 'MUST', ['lint/license', 'lint/license-type']],
+      'AZ.11': ['2.4', 'SHOULD', 'not implemented'],
+      'AZ.12': ['2.4', 'MUST', ['lint/notice']],
+      'AZ.13': ['2.4', 'MUST', ['lint/authors']],
+      'AZ.14': ['2.4', 'MUST', ['license/denied-licenses']],
+      'AZ.15': ['2.4', 'MUST', 'not implemented'],
     });
   });
 
   it('only reports the json_only lint checks, so they never open an issue', async () => {
     const lint = await loadLintConfig(path.join(repoRoot, 'config/lint_repos.yaml'));
     const jsonOnly = [...lint.required_files, ...lint.forbidden_files].filter(f => f.json_only).map(f => f.name);
-    assert.deepEqual(jsonOnly, ['Development File', 'Security Policy']);
+    assert.deepEqual(jsonOnly, ['Development File', 'Code Owners File', 'Security Policy']);
+  });
+
+  it('searches CONTRIBUTING and DEVELOPMENT only in the root and docs, CODEOWNERS only in .github', async () => {
+    const lint = await loadLintConfig(path.join(repoRoot, 'config/lint_repos.yaml'));
+    const paths = Object.fromEntries(lint.required_files.map(f => [f.name, f.search_paths]));
+    assert.deepEqual(paths['Contributing File'], ['.', 'docs']);
+    assert.deepEqual(paths['Development File'], ['.', 'docs']);
+    assert.deepEqual(paths['Code Owners File'], ['.github']);
   });
 });

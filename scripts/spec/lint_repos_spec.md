@@ -94,7 +94,7 @@ required_files:
     min_chars: 300
     why: "The README is the entry point of the project: what it does, how to use it and where to get help."
   - pattern: "CONTRIBUTING*"
-    search_paths: [".", ".github", "docs"]
+    search_paths: [".", "docs"]
     name: "Contributing File"
     why: "It tells others how to propose changes and what is expected of a contribution."
   - pattern: "LICENSE*"
@@ -102,7 +102,7 @@ required_files:
     why: "Without the license text nobody may legally use, change or share the code."
   - ...
   - pattern: ["DEVELOPMENT*", "DEVELOPER*"]
-    search_paths: [".", "docs", ".github"]
+    search_paths: [".", "docs"]
     name: "Development File"
     min_chars: 300
     json_only: true
@@ -155,7 +155,7 @@ allowed_topics:
 
 Checks 1, 2 and 3 use only API data (no clone needed). Checks 4 and 5 require the local clone.
 
-A `required_files` or `forbidden_files` entry with `json_only: true` is **JSON only**: the file is reported in the `--json` file and the compliance report, but is not listed in the issue or the result line, and its absence never opens, updates or keeps open an issue. A repository that fails only JSON-only checks counts as compliant for the issue and shows `✅` in the result line. The production configuration uses this for `DEVELOPMENT*` and `DEVELOPER*` (Allianz AZ.05, a SHOULD) and for the forbidden `SECURITY*` (a SHOULD NOT of the Allianz standards, AZ.07: a project may have a documented reason for its own policy).
+A `required_files` or `forbidden_files` entry with `json_only: true` is **JSON only**: the file is reported in the `--json` file and the compliance report, but is not listed in the issue or the result line, and its absence never opens, updates or keeps open an issue. A repository that fails only JSON-only checks counts as compliant for the issue and shows `✅` in the result line. The production configuration uses this for `DEVELOPMENT*` and `DEVELOPER*` (Allianz AZ.05, a SHOULD), for `CODEOWNERS*` in `.github` (AZ.09, a MUST that is only reported for now) and for the forbidden `SECURITY*` (a SHOULD NOT of the Allianz standards, AZ.08: a project may have a documented reason for its own policy).
 
 Active repos are shallow-cloned into `lint_cache/` in parallel, at most 5 at a time. Existing clones are updated in place; a clone that fails to update is deleted and re-cloned. Archived repos are not cloned, so they only get checks 1–3.
 
@@ -191,7 +191,7 @@ The following compliance checks failed for this repository:
 | Repository Description | ❌ Failed | No description set<br>**Why:** GitHub shows the description, not the README, in the search results and in the GitHub CLI, so without it people cannot see what the project does. |
 | Repository Topics     | ✅ Passed | |
 | README File           | ✅ Passed | |
-| CONTRIBUTING File     | ❌ Failed | File not found in ., .github, docs<br>**Why:** It tells others how to propose changes and what is expected of a contribution. |
+| CONTRIBUTING File     | ❌ Failed | File not found in ., docs<br>**Why:** It tells others how to propose changes and what is expected of a contribution. |
 | License File          | ✅ Passed | |
 | License Type          | ❌ Failed | 'WTFPL' is not in the approved list<br>**Why:** Only the approved licenses may be used for Allianz open source projects. |
 | Maintainers File      | ❌ Failed | MAINTAINERS.md must not exist; delete it<br>**Why:** A MAINTAINERS file is easily confused with AUTHORS, the legally required list of copyright holders. It also puts the names of individuals into the repository, which is personal data under the GDPR. |
@@ -218,7 +218,7 @@ Results
 ✅ my-repo
 ❌ another-repo  [Description, Contributing File]
      Repository Description: No description set
-     Contributing File: File not found in ., .github, docs
+     Contributing File: File not found in ., docs
 ✅ third-repo
 ```
 

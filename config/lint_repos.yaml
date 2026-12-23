@@ -6,7 +6,7 @@
 # a GitHub issue in any repository that does not comply.
 #
 # For more details, see the standards guide:
-# https://cmp.allianz.net/spaces/ARGO/pages/2748785293/Mandatory+Repository+Configuration
+# https://cmp.allianz.net/spaces/ARGO/pages/2748785293/Initializing+a+Repository
 #
 # Parameters:
 #   issue_title:      Title of the GitHub issue opened in non-compliant repositories.
@@ -42,7 +42,7 @@
 # Title of the GitHub issue opened in non-compliant repositories.
 # Change this only if you want to rename the issue across all future runs.
 issue_title: "Mandatory Repository Configuration"
-docs_link: "https://cmp.allianz.net/spaces/ARGO/pages/2748785293/Mandatory+Repository+Configuration"
+docs_link: "https://cmp.allianz.net/spaces/ARGO/pages/2748785293/Initializing+a+Repository"
 
 # Repositories to exclude from linting entirely.
 excluded_repos: [
@@ -77,7 +77,7 @@ required_files:
     min_chars: 300
     why: "The README is the entry point of the project: what it does, how to use it and where to get help."
   - pattern: "CONTRIBUTING*"
-    search_paths: [".", ".github", "docs"]
+    search_paths: [".", "docs"]
     name: "Contributing File"
     why: "It tells others how to propose changes and what is expected of a contribution."
   - pattern: "LICENSE*"
@@ -90,11 +90,16 @@ required_files:
     name: "Authors File"
     why: 'It names the copyright holders that the copyright statement in the NOTICE file refers to ("The <Project> Authors"). This is a legal requirement.'
   - pattern: ["DEVELOPMENT*", "DEVELOPER*"]
-    search_paths: [".", "docs", ".github"]
+    search_paths: [".", "docs"]
     name: "Development File"
     min_chars: 300
     why: "It shows how to build and test the project, so others can reproduce the build and check their changes before they propose them."
     json_only: true   # compliance report only, no issue
+  - pattern: "CODEOWNERS*"
+    search_paths: [".github"]
+    name: "Code Owners File"
+    why: "With code owner review enforced on the main branch, every pull request needs the approval of a code owner, so a human has reviewed all code before it is merged."
+    json_only: true   # AZ.09: compliance report only for now, no issue
 
 # Files a repository must not contain, because the organisation default from the
 # .github repository applies to every repository that has no file of its own.
@@ -113,7 +118,7 @@ forbidden_files:
     search_paths: [".", ".github", "docs"]
     name: "Security Policy"
     why: "The [Allianz security policy](https://github.com/allianz/.github/blob/main/SECURITY.md) applies to all repositories, and GitHub shows it automatically. A file of your own would replace it. Add one only if the project has its own vulnerability reporting requirements."
-    json_only: true   # SHOULD NOT (AZ.07): compliance report only, no issue
+    json_only: true   # SHOULD NOT (AZ.08): compliance report only, no issue
 
 # Allowed topics for repositories. New topics can be suggested.
 # Topics are used for filtering and organisation-wide statistics, so a controlled

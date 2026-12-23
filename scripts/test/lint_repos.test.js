@@ -262,6 +262,7 @@ describe('checkRequiredFile', () => {
     await writeFile(path.join(tmpDir, 'LICENSE'), '');
     await mkdir(path.join(tmpDir, '.github'));
     await writeFile(path.join(tmpDir, '.github', 'CONTRIBUTING.md'), '');
+    await writeFile(path.join(tmpDir, '.github', 'CODEOWNERS'), '* @allianz/team');
     await mkdir(path.join(tmpDir, 'docs'));
   });
 
@@ -283,6 +284,11 @@ describe('checkRequiredFile', () => {
       search_paths: ['.', '.github', 'docs'],
     });
     assert.equal(r.passed, true);
+  });
+
+  it('finds CODEOWNERS in .github and not in the root', async () => {
+    assert.equal((await checkRequiredFile(tmpDir, { pattern: 'CODEOWNERS*', search_paths: ['.github'] })).passed, true);
+    assert.equal((await checkRequiredFile(tmpDir, { pattern: 'CODEOWNERS*', search_paths: ['.'] })).passed, false);
   });
 
   it('fails to find CONTRIBUTING when only searching root', async () => {

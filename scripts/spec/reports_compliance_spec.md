@@ -40,13 +40,13 @@ Every checking tool (`lint_repos`, `license_scan`, `archive_repos`) writes its r
   "results": [
     { "repo": "foo", "check": "lint/contributing", "name": "Contributing File",
       "result": "pass", "score": null,
-      "reason": ".github/CONTRIBUTING.md found", "details": [] }
+      "reason": "CONTRIBUTING.md found", "details": [] }
   ],
   "catalogue": {
     "lint/contributing": { "name": "Contributing File",
       "documentation": { "url": "https://github.com/allianz/ospo/blob/869f4bb/scripts/spec/lint_repos_spec.md#contributing-file",
-                         "short": "A file CONTRIBUTING* exists in ., .github or docs.",
-                         "fix": "Add CONTRIBUTING.md to .github/ describing how to propose changes." } }
+                         "short": "A file CONTRIBUTING* exists in . or docs.",
+                         "fix": "Add CONTRIBUTING.md to the repository root describing how to propose changes." } }
   },
   "skipped": [ { "repo": "old-repo", "reason": "archived" } ],
   "errors": []
@@ -111,7 +111,7 @@ framework:
   id: allianz-mandatory-repo-config
   title: Allianz Mandatory Repository Configuration
   version: "2026-11-10"
-  url: https://cmp.allianz.net/spaces/ARGO/pages/2748785293/Mandatory+Repository+Configuration
+  url: https://cmp.allianz.net/spaces/ARGO/pages/2748785293/Initializing+a+Repository
   text_note: Summary of each requirement of the guideline page.
   chapters: { "2.1": Metadata, "2.2": Documentation, "2.3": Legal }
 inputs:
@@ -209,7 +209,7 @@ The status, first matching row:
 
 Requirements without checks have `repositories: null` and `coverage: null`. `implemented` itself is not written to `data.json`; the status `not-implemented` records it.
 
-`not-met` and `not-implemented` differ in what they say: `not-met` states that the organisation does not meet the requirement, either because 25% or less of the applicable repositories pass its checks or because no check can cover a MUST requirement. `not-implemented` states that a check is planned but not built yet (Allianz report, e.g. AZ.10 license headers).
+`not-met` and `not-implemented` differ in what they say: `not-met` states that the organisation does not meet the requirement, either because 25% or less of the applicable repositories pass its checks or because no check can cover a MUST requirement. `not-implemented` states that a check is planned but not built yet (Allianz report, e.g. AZ.11 license headers).
 
 ### Summary
 
