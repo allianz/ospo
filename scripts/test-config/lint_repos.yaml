@@ -34,7 +34,7 @@ required_files:
     search_paths: [".github"]
     name: "Code Owners File"
     why: "With code owner review enforced on the main branch, every pull request needs the approval of a code owner, so a human has reviewed all code before it is merged."
-    json_only: true   # AZ.09: compliance report only for now, no issue
+    json_only: true   # AZ.32: compliance report only for now, no issue
 
 forbidden_files:
   - pattern: "CODE_OF_CONDUCT*"

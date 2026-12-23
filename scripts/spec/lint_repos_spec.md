@@ -155,7 +155,7 @@ allowed_topics:
 
 Checks 1, 2 and 3 use only API data (no clone needed). Checks 4 and 5 require the local clone.
 
-A `required_files` or `forbidden_files` entry with `json_only: true` is **JSON only**: the file is reported in the `--json` file and the compliance report, but is not listed in the issue or the result line, and its absence never opens, updates or keeps open an issue. A repository that fails only JSON-only checks counts as compliant for the issue and shows `✅` in the result line. The production configuration uses this for `DEVELOPMENT*` and `DEVELOPER*` (Allianz AZ.05, a SHOULD), for `CODEOWNERS*` in `.github` (AZ.09, a MUST that is only reported for now) and for the forbidden `SECURITY*` (a SHOULD NOT of the Allianz standards, AZ.08: a project may have a documented reason for its own policy).
+A `required_files` or `forbidden_files` entry with `json_only: true` is **JSON only**: the file is reported in the `--json` file and the compliance report, but is not listed in the issue or the result line, and its absence never opens, updates or keeps open an issue. A repository that fails only JSON-only checks counts as compliant for the issue and shows `✅` in the result line. The production configuration uses this for `DEVELOPMENT*` and `DEVELOPER*` (Allianz AZ.23, a SHOULD), for `CODEOWNERS*` in `.github` (AZ.32, a MUST that is only reported for now) and for the forbidden `SECURITY*` (a SHOULD NOT of the Allianz standards, AZ.31: a project may have a documented reason for its own policy).
 
 Active repos are shallow-cloned into `lint_cache/` in parallel, at most 5 at a time. Existing clones are updated in place; a clone that fails to update is deleted and re-cloned. Archived repos are not cloned, so they only get checks 1–3.
 

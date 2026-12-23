@@ -82,7 +82,7 @@
   },
   "requirements": [
     {
-      "id": "AZ.01",
+      "id": "AZ.11",
       "chapter": "2.1",
       "level": "MUST",
       "title": "Description set",
@@ -108,7 +108,7 @@
       "coverage": 75
     },
     {
-      "id": "AZ.02",
+      "id": "AZ.12",
       "chapter": "2.1",
       "level": "MUST",
       "title": "Topics from the approved list",
@@ -134,7 +134,7 @@
       "coverage": 75
     },
     {
-      "id": "AZ.03",
+      "id": "AZ.21",
       "chapter": "2.2",
       "level": "MUST",
       "title": "README present",
@@ -160,7 +160,7 @@
       "coverage": 75
     },
     {
-      "id": "AZ.04",
+      "id": "AZ.22",
       "chapter": "2.2",
       "level": "MUST",
       "title": "CONTRIBUTING present",
@@ -186,7 +186,7 @@
       "coverage": 75
     },
     {
-      "id": "AZ.05",
+      "id": "AZ.23",
       "chapter": "2.2",
       "level": "SHOULD",
       "title": "DEVELOPMENT present",
@@ -212,7 +212,7 @@
       "coverage": 25
     },
     {
-      "id": "AZ.06",
+      "id": "AZ.24",
       "chapter": "2.2",
       "level": "MUST",
       "title": "No CODE_OF_CONDUCT file",
@@ -238,7 +238,7 @@
       "coverage": 75
     },
     {
-      "id": "AZ.07",
+      "id": "AZ.25",
       "chapter": "2.2",
       "level": "MUST",
       "title": "No MAINTAINERS file",
@@ -264,7 +264,7 @@
       "coverage": 75
     },
     {
-      "id": "AZ.08",
+      "id": "AZ.31",
       "chapter": "2.3",
       "level": "SHOULD",
       "title": "No SECURITY file",
@@ -290,7 +290,7 @@
       "coverage": 50
     },
     {
-      "id": "AZ.10",
+      "id": "AZ.41",
       "chapter": "2.4",
       "level": "MUST",
       "title": "Approved license",
@@ -321,7 +321,7 @@
       "coverage": 75
     },
     {
-      "id": "AZ.11",
+      "id": "AZ.42",
       "chapter": "2.4",
       "level": "SHOULD",
       "title": "License headers in source files",
@@ -343,7 +343,7 @@
       "coverage": null
     },
     {
-      "id": "AZ.12",
+      "id": "AZ.43",
       "chapter": "2.4",
       "level": "MUST",
       "title": "NOTICE present",
@@ -373,7 +373,7 @@
       "coverage": 75
     },
     {
-      "id": "AZ.13",
+      "id": "AZ.44",
       "chapter": "2.4",
       "level": "MUST",
       "title": "AUTHORS present",
@@ -403,7 +403,7 @@
       "coverage": 75
     },
     {
-      "id": "AZ.14",
+      "id": "AZ.45",
       "chapter": "2.4",
       "level": "MUST",
       "title": "No copyleft dependencies",
@@ -429,7 +429,7 @@
       "coverage": 100
     },
     {
-      "id": "AZ.15",
+      "id": "AZ.46",
       "chapter": "2.4",
       "level": "MUST",
       "title": "Third-party licenses in binary distributions",
@@ -476,18 +476,18 @@
       "compliance_pct": 71.2,
       "failing_repositories": 3,
       "coverage": {
-        "AZ.01": 75,
-        "AZ.02": 75,
-        "AZ.03": 75,
-        "AZ.04": 75,
-        "AZ.05": 25,
-        "AZ.06": 75,
-        "AZ.07": 75,
-        "AZ.08": 50,
-        "AZ.10": 75,
+        "AZ.11": 75,
         "AZ.12": 75,
-        "AZ.13": 75,
-        "AZ.14": 100
+        "AZ.21": 75,
+        "AZ.22": 75,
+        "AZ.23": 25,
+        "AZ.24": 75,
+        "AZ.25": 75,
+        "AZ.31": 50,
+        "AZ.41": 75,
+        "AZ.43": 75,
+        "AZ.44": 75,
+        "AZ.45": 100
       }
     }
   ],

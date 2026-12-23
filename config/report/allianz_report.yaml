@@ -2,8 +2,8 @@
 # Allianz OSPO — Compliance Report Configuration: Allianz Repository Standards
 #
 # This file configures one report of the reports_compliance script. It maps
-# the checks of the tool files (results/*.json) to the requirements AZ.01 to
-# AZ.15 of the Allianz guideline "Initializing a Repository" and
+# the checks of the tool files (results/*.json) to the requirements AZ.11 to
+# AZ.46 of the Allianz guideline "Initializing a Repository" and
 # holds the requirement texts shown in the report. The requirement mapping
 # exists only here: the checking scripts know nothing about requirement IDs.
 # See scripts/spec/reports_compliance_spec.md.
@@ -65,7 +65,7 @@ out_of_scope:
 
 requirements:
   # ── 2.1 Metadata ────────────────────────────────────────────────────────────
-  AZ.01:
+  AZ.11:
     title: Description set
     level: MUST
     chapter: "2.1"
@@ -78,7 +78,7 @@ requirements:
       long, until it is fixed.
     checks: [lint/description]
 
-  AZ.02:
+  AZ.12:
     title: Topics from the approved list
     level: MUST
     chapter: "2.1"
@@ -91,7 +91,7 @@ requirements:
     checks: [lint/topics]
 
   # ── 2.2 Documentation ───────────────────────────────────────────────────────
-  AZ.03:
+  AZ.21:
     title: README present
     level: MUST
     chapter: "2.2"
@@ -103,7 +103,7 @@ requirements:
       "Mandatory Repository Configuration" until it is fixed.
     checks: [lint/readme]
 
-  AZ.04:
+  AZ.22:
     title: CONTRIBUTING present
     level: MUST
     chapter: "2.2"
@@ -115,7 +115,7 @@ requirements:
       issue "Mandatory Repository Configuration" until one exists.
     checks: [lint/contributing]
 
-  AZ.05:
+  AZ.23:
     title: DEVELOPMENT present
     level: SHOULD
     chapter: "2.2"
@@ -127,7 +127,7 @@ requirements:
       or docs. The result is reported here only; no issue is opened for it.
     checks: [lint/development]
 
-  AZ.06:
+  AZ.24:
     title: No CODE_OF_CONDUCT file
     level: MUST
     chapter: "2.2"
@@ -139,7 +139,7 @@ requirements:
       the issue "Mandatory Repository Configuration" until it is deleted.
     checks: [lint/no-code-of-conduct]
 
-  AZ.07:
+  AZ.25:
     title: No MAINTAINERS file
     level: MUST
     chapter: "2.2"
@@ -152,7 +152,7 @@ requirements:
     checks: [lint/no-maintainers]
 
   # ── 2.3 Security ────────────────────────────────────────────────────────────
-  AZ.08:
+  AZ.31:
     title: No SECURITY file
     level: SHOULD
     chapter: "2.3"
@@ -164,7 +164,7 @@ requirements:
       only; no issue is opened for it, because a project may have a documented reason for its own policy.
     checks: [lint/no-security]
 
-  AZ.09:
+  AZ.32:
     title: CODEOWNERS present
     level: MUST
     chapter: "2.3"
@@ -178,7 +178,7 @@ requirements:
     checks: [lint/codeowners]
 
   # ── 2.4 Legal ───────────────────────────────────────────────────────────────
-  AZ.10:
+  AZ.41:
     title: Approved license
     level: MUST
     chapter: "2.4"
@@ -192,7 +192,7 @@ requirements:
       checks pass.
     checks: [lint/license, lint/license-type]
 
-  AZ.11:
+  AZ.42:
     title: License headers in source files
     level: SHOULD
     chapter: "2.4"
@@ -205,7 +205,7 @@ requirements:
       Not checked yet.
     checks: []
 
-  AZ.12:
+  AZ.43:
     title: NOTICE present
     level: MUST
     chapter: "2.4"
@@ -219,7 +219,7 @@ requirements:
       third-party components) are not checked yet.
     checks: [lint/notice]
 
-  AZ.13:
+  AZ.44:
     title: AUTHORS present
     level: MUST
     chapter: "2.4"
@@ -232,7 +232,7 @@ requirements:
       Repository Configuration" until one exists. Its format and content are not checked yet.
     checks: [lint/authors]
 
-  AZ.14:
+  AZ.45:
     title: No copyleft dependencies
     level: MUST
     chapter: "2.4"
@@ -246,7 +246,7 @@ requirements:
       ignored.
     checks: [license/denied-licenses]
 
-  AZ.15:
+  AZ.46:
     title: Third-party licenses in binary distributions
     level: MUST
     chapter: "2.4"

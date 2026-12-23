@@ -120,7 +120,7 @@ notes: config/report/allianz_report_notes.md
 out_of_scope:
   - { repo: .github, reason: "Organisation configuration, not a project" }
 requirements:
-  AZ.04:
+  AZ.22:
     title: CONTRIBUTING present
     level: MUST
     chapter: "2.2"
@@ -139,7 +139,7 @@ requirements:
 | `inputs` | yes | Tool files in `--dir`: `file` and the `script` that writes it. The tool name of a file must be the basename of its script |
 | `notes` | no | Notes file, relative to the repo root. Without it, `notes` is `null` |
 | `out_of_scope` | no | Repositories this report does not cover, each with `repo` and `reason` (default `[]`). See [Scope](#scope) |
-| `requirements` | yes | One entry per requirement ID (`<chapter>.<nn>`), in report order: `title`, `level` (`MUST`, `SHOULD`, `MAY`), `chapter` (optional, default the ID prefix; lets IDs like `AZ.01` be grouped by the sections of their guideline), `url` (optional: the section of the guideline page for this requirement; empty or missing = no link; the file and the reports are public, so only URLs meant to be public), `text` (list of clauses with `level` and `text`, default `[]`), `implementation` (plain text, default empty), `checks` (list of check IDs, `[]` for none), `implemented` (optional, default `true`; `false` marks a requirement that has no check yet and needs `checks: []`, see [Requirements](#requirements)) |
+| `requirements` | yes | One entry per requirement ID (`<chapter>.<nn>`), in report order: `title`, `level` (`MUST`, `SHOULD`, `MAY`), `chapter` (optional, default the ID prefix; lets IDs like `AZ.11` be grouped by the sections of their guideline), `url` (optional: the section of the guideline page for this requirement; empty or missing = no link; the file and the reports are public, so only URLs meant to be public), `text` (list of clauses with `level` and `text`, default `[]`), `implementation` (plain text, default empty), `checks` (list of check IDs, `[]` for none), `implemented` (optional, default `true`; `false` marks a requirement that has no check yet and needs `checks: []`, see [Requirements](#requirements)) |
 
 ### Validation
 
@@ -209,7 +209,7 @@ The status, first matching row:
 
 Requirements without checks have `repositories: null` and `coverage: null`. `implemented` itself is not written to `data.json`; the status `not-implemented` records it.
 
-`not-met` and `not-implemented` differ in what they say: `not-met` states that the organisation does not meet the requirement, either because 25% or less of the applicable repositories pass its checks or because no check can cover a MUST requirement. `not-implemented` states that a check is planned but not built yet (Allianz report, e.g. AZ.11 license headers).
+`not-met` and `not-implemented` differ in what they say: `not-met` states that the organisation does not meet the requirement, either because 25% or less of the applicable repositories pass its checks or because no check can cover a MUST requirement. `not-implemented` states that a check is planned but not built yet (Allianz report, e.g. AZ.42 license headers).
 
 ### Summary
 

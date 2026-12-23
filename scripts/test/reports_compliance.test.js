@@ -847,21 +847,21 @@ describe('config/report/allianz_report.yaml mapping', () => {
   it('maps every requirement of the guideline to its lint and license checks, or marks it not implemented', async () => {
     const { requirements } = await loadReportConfig(path.join(repoRoot, 'config/report/allianz_report.yaml'));
     assert.deepEqual(Object.fromEntries(requirements.map(q => [q.id, [q.chapter, q.level, q.implemented ? q.checks : 'not implemented']])), {
-      'AZ.01': ['2.1', 'MUST', ['lint/description']],
-      'AZ.02': ['2.1', 'MUST', ['lint/topics']],
-      'AZ.03': ['2.2', 'MUST', ['lint/readme']],
-      'AZ.04': ['2.2', 'MUST', ['lint/contributing']],
-      'AZ.05': ['2.2', 'SHOULD', ['lint/development']],
-      'AZ.06': ['2.2', 'MUST', ['lint/no-code-of-conduct']],
-      'AZ.07': ['2.2', 'MUST', ['lint/no-maintainers']],
-      'AZ.08': ['2.3', 'SHOULD', ['lint/no-security']],
-      'AZ.09': ['2.3', 'MUST', ['lint/codeowners']],
-      'AZ.10': ['2.4', 'MUST', ['lint/license', 'lint/license-type']],
-      'AZ.11': ['2.4', 'SHOULD', 'not implemented'],
-      'AZ.12': ['2.4', 'MUST', ['lint/notice']],
-      'AZ.13': ['2.4', 'MUST', ['lint/authors']],
-      'AZ.14': ['2.4', 'MUST', ['license/denied-licenses']],
-      'AZ.15': ['2.4', 'MUST', 'not implemented'],
+      'AZ.11': ['2.1', 'MUST', ['lint/description']],
+      'AZ.12': ['2.1', 'MUST', ['lint/topics']],
+      'AZ.21': ['2.2', 'MUST', ['lint/readme']],
+      'AZ.22': ['2.2', 'MUST', ['lint/contributing']],
+      'AZ.23': ['2.2', 'SHOULD', ['lint/development']],
+      'AZ.24': ['2.2', 'MUST', ['lint/no-code-of-conduct']],
+      'AZ.25': ['2.2', 'MUST', ['lint/no-maintainers']],
+      'AZ.31': ['2.3', 'SHOULD', ['lint/no-security']],
+      'AZ.32': ['2.3', 'MUST', ['lint/codeowners']],
+      'AZ.41': ['2.4', 'MUST', ['lint/license', 'lint/license-type']],
+      'AZ.42': ['2.4', 'SHOULD', 'not implemented'],
+      'AZ.43': ['2.4', 'MUST', ['lint/notice']],
+      'AZ.44': ['2.4', 'MUST', ['lint/authors']],
+      'AZ.45': ['2.4', 'MUST', ['license/denied-licenses']],
+      'AZ.46': ['2.4', 'MUST', 'not implemented'],
     });
   });
 
