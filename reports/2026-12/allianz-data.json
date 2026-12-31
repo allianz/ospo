@@ -15,7 +15,8 @@
     "chapters": {
       "2.1": "Metadata",
       "2.2": "Documentation",
-      "2.3": "Legal"
+      "2.3": "Security",
+      "2.4": "Legal"
     }
   },
   "previous_report": {
@@ -84,7 +85,7 @@
   },
   "requirements": [
     {
-      "id": "AZ.01",
+      "id": "AZ.11",
       "chapter": "2.1",
       "level": "MUST",
       "title": "Description set",
@@ -110,7 +111,7 @@
       "coverage": 100
     },
     {
-      "id": "AZ.02",
+      "id": "AZ.12",
       "chapter": "2.1",
       "level": "MUST",
       "title": "Topics from the approved list",
@@ -136,7 +137,7 @@
       "coverage": 100
     },
     {
-      "id": "AZ.03",
+      "id": "AZ.21",
       "chapter": "2.2",
       "level": "MUST",
       "title": "README present",
@@ -162,7 +163,7 @@
       "coverage": 100
     },
     {
-      "id": "AZ.04",
+      "id": "AZ.22",
       "chapter": "2.2",
       "level": "MUST",
       "title": "CONTRIBUTING present",
@@ -188,7 +189,7 @@
       "coverage": 100
     },
     {
-      "id": "AZ.05",
+      "id": "AZ.23",
       "chapter": "2.2",
       "level": "SHOULD",
       "title": "DEVELOPMENT present",
@@ -214,7 +215,7 @@
       "coverage": 50
     },
     {
-      "id": "AZ.06",
+      "id": "AZ.24",
       "chapter": "2.2",
       "level": "MUST",
       "title": "No CODE_OF_CONDUCT file",
@@ -240,33 +241,7 @@
       "coverage": 100
     },
     {
-      "id": "AZ.07",
-      "chapter": "2.2",
-      "level": "SHOULD",
-      "title": "No SECURITY file",
-      "url": null,
-      "text": [
-        {
-          "level": "SHOULD",
-          "text": "The repository SHOULD NOT contain a SECURITY.md in the root, .github or docs: the Allianz security policy applies to all repositories. A project with its own vulnerability reporting requirements may add one."
-        }
-      ],
-      "implementation": "The linting bot looks for a SECURITY file in the root, .github and docs. The result is reported here only; no issue is opened for it, because a project may have a documented reason for its own policy.",
-      "checks": [
-        "lint/no-security"
-      ],
-      "status": "met-findings",
-      "repositories": {
-        "applicable": 4,
-        "passing": 2,
-        "failing": 2,
-        "not_applicable": 0,
-        "no_data": 0
-      },
-      "coverage": 50
-    },
-    {
-      "id": "AZ.08",
+      "id": "AZ.25",
       "chapter": "2.2",
       "level": "MUST",
       "title": "No MAINTAINERS file",
@@ -292,8 +267,34 @@
       "coverage": 100
     },
     {
-      "id": "AZ.09",
+      "id": "AZ.31",
       "chapter": "2.3",
+      "level": "SHOULD",
+      "title": "No SECURITY file",
+      "url": null,
+      "text": [
+        {
+          "level": "SHOULD",
+          "text": "The repository SHOULD NOT contain a SECURITY.md in the root, .github or docs: the Allianz security policy applies to all repositories. A project with its own vulnerability reporting requirements may add one."
+        }
+      ],
+      "implementation": "The linting bot looks for a SECURITY file in the root, .github and docs. The result is reported here only; no issue is opened for it, because a project may have a documented reason for its own policy.",
+      "checks": [
+        "lint/no-security"
+      ],
+      "status": "met-findings",
+      "repositories": {
+        "applicable": 4,
+        "passing": 2,
+        "failing": 2,
+        "not_applicable": 0,
+        "no_data": 0
+      },
+      "coverage": 50
+    },
+    {
+      "id": "AZ.41",
+      "chapter": "2.4",
       "level": "MUST",
       "title": "Approved license",
       "url": null,
@@ -323,8 +324,8 @@
       "coverage": 100
     },
     {
-      "id": "AZ.10",
-      "chapter": "2.3",
+      "id": "AZ.42",
+      "chapter": "2.4",
       "level": "SHOULD",
       "title": "License headers in source files",
       "url": null,
@@ -345,8 +346,8 @@
       "coverage": null
     },
     {
-      "id": "AZ.11",
-      "chapter": "2.3",
+      "id": "AZ.43",
+      "chapter": "2.4",
       "level": "MUST",
       "title": "NOTICE present",
       "url": null,
@@ -375,8 +376,8 @@
       "coverage": 100
     },
     {
-      "id": "AZ.12",
-      "chapter": "2.3",
+      "id": "AZ.44",
+      "chapter": "2.4",
       "level": "MUST",
       "title": "AUTHORS present",
       "url": null,
@@ -405,8 +406,8 @@
       "coverage": 100
     },
     {
-      "id": "AZ.13",
-      "chapter": "2.3",
+      "id": "AZ.45",
+      "chapter": "2.4",
       "level": "MUST",
       "title": "No copyleft dependencies",
       "url": null,
@@ -431,8 +432,8 @@
       "coverage": 100
     },
     {
-      "id": "AZ.14",
-      "chapter": "2.3",
+      "id": "AZ.46",
+      "chapter": "2.4",
       "level": "MUST",
       "title": "Third-party licenses in binary distributions",
       "url": null,
@@ -478,18 +479,18 @@
       "compliance_pct": 71.2,
       "failing_repositories": 3,
       "coverage": {
-        "AZ.01": 75,
-        "AZ.02": 75,
-        "AZ.03": 75,
-        "AZ.04": 75,
-        "AZ.05": 25,
-        "AZ.06": 75,
-        "AZ.07": 50,
-        "AZ.08": 75,
-        "AZ.09": 75,
         "AZ.11": 75,
         "AZ.12": 75,
-        "AZ.13": 100
+        "AZ.21": 75,
+        "AZ.22": 75,
+        "AZ.23": 25,
+        "AZ.24": 75,
+        "AZ.25": 75,
+        "AZ.31": 50,
+        "AZ.41": 75,
+        "AZ.43": 75,
+        "AZ.44": 75,
+        "AZ.45": 100
       }
     },
     {
@@ -497,18 +498,18 @@
       "compliance_pct": 92.3,
       "failing_repositories": 3,
       "coverage": {
-        "AZ.01": 100,
-        "AZ.02": 100,
-        "AZ.03": 100,
-        "AZ.04": 100,
-        "AZ.05": 50,
-        "AZ.06": 100,
-        "AZ.07": 50,
-        "AZ.08": 100,
-        "AZ.09": 100,
         "AZ.11": 100,
         "AZ.12": 100,
-        "AZ.13": 100
+        "AZ.21": 100,
+        "AZ.22": 100,
+        "AZ.23": 50,
+        "AZ.24": 100,
+        "AZ.25": 100,
+        "AZ.31": 50,
+        "AZ.41": 100,
+        "AZ.43": 100,
+        "AZ.44": 100,
+        "AZ.45": 100
       }
     }
   ],
